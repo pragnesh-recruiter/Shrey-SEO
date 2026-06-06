@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shrey SEO Services – Review QR Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  /* ── RESET & BASE ───────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #04060d;
+    --bg2:       #080d1a;
+    --surface:   rgba(255,255,255,0.035);
+    --border:    rgba(255,255,255,0.08);
+    --gold:      #F5C518;
+    --gold2:     #E8A800;
+    --gold-dim:  rgba(245,197,24,0.12);
+    --gold-glow: rgba(245,197,24,0.22);
+    --text:      #eef2ff;
+    --muted:     #6b7a9a;
+    --soft:      #9aa5be;
+    --display:   'Syne', sans-serif;
+    --body:      'Instrument Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── BACKGROUND MESH ───────────────────────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(245,197,24,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(245,197,24,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(14,22,50,0.8) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ── GRID OVERLAY ──────────────────────────────────────────────────── */
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(245,197,24,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,197,24,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* ── PAGES ─────────────────────────────────────────────────────────── */
+  .page { display: none; position: relative; z-index: 1; }
+  .page.active { display: block; }
+
+  /* ════════════════════════════════════════════════════════════════════
+     GENERATOR PAGE
+  ════════════════════════════════════════════════════════════════════ */
+  .gen-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 3rem 1.4rem 5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* NAV BAR */
+  .navbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 3.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; font-weight: 900; color: #04060d;
+    font-family: var(--display);
+    box-shadow: 0 4px 16px var(--gold-glow);
+    flex-shrink: 0;
+  }
+  .nav-name {
+    font-family: var(--display);
+    font-size: 1.05rem; font-weight: 800;
+    color: var(--text); letter-spacing: -0.3px;
+  }
+  .nav-tagline {
+    font-size: 0.65rem; color: var(--muted);
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-top: 1px;
+  }
+  .nav-badge {
+    font-size: 0.65rem; letter-spacing: 1.5px;
+    color: var(--gold); border: 1px solid rgba(245,197,24,0.3);
+    border-radius: 50px; padding: 4px 12px;
+    text-transform: uppercase; font-weight: 600;
+  }
+
+  /* HERO */
+  .hero { text-align: center; margin-bottom: 3rem; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.65rem; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+    background: var(--gold-dim);
+    border: 1px solid rgba(245,197,24,0.2);
+    border-radius: 50px; padding: 5px 14px;
+    margin-bottom: 1.2rem;
+  }
+  .hero-title {
+    font-family: var(--display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800; line-height: 1.1;
+    color: var(--text); margin-bottom: 1rem;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    font-size: 0.95rem; color: var(--soft);
+    max-width: 480px; margin: 0 auto; line-height: 1.7;
+  }
+
+  /* STEPS */
+  .steps {
+    display: flex; gap: 0; margin-bottom: 2.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+  }
+  .step {
+    flex: 1; padding: 14px 16px; text-align: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    font-family: var(--display);
+    font-size: 1.4rem; font-weight: 800;
+    color: rgba(245,197,24,0.15);
+    line-height: 1; margin-bottom: 2px;
+  }
+  .step-text { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+
+  /* FORM CARD */
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 2.2rem;
+    backdrop-filter: blur(12px);
+    margin-bottom: 1.5rem;
+  }
+  .fc-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .fc-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%,100% { opacity: 1; } 50% { opacity: 0.3; }
+  }
+  .fc-title {
+    font-family: var(--display); font-size: 0.75rem;
+    font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--soft);
+  }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+  @media (max-width: 580px) { .field-row { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.2rem; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    font-size: 0.72rem; font-weight: 600;
+    color: var(--soft); letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .field-hint { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+
+  input[type="text"], input[type="url"], textarea, select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 10px; padding: 13px 15px;
+    color: var(--text);
+    font-family: var(--body); font-size: 0.88rem;
+    outline: none; width: 100%;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    resize: vertical;
+    appearance: none;
+  }
+  input::placeholder, textarea::placeholder { color: #2e3a55; }
+  input:focus, textarea:focus, select:focus {
+    border-color: rgba(245,197,24,0.45);
+    background: rgba(255,255,255,0.065);
+    box-shadow: 0 0 0 3px rgba(245,197,24,0.06);
+  }
+
+  .btn-generate {
+    width: 100%; margin-top: 1.6rem;
+    padding: 17px 24px;
+    background: linear-gradient(135deg, #F5C518 0%, #E8A800 60%, #C8900A 100%);
+    border: none; border-radius: 12px;
+    font-family: var(--display); font-size: 1rem; font-weight: 700;
+    color: #04060d; cursor: pointer; letter-spacing: 0.3px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 24px rgba(245,197,24,0.28);
+    position: relative; overflow: hidden;
+  }
+  .btn-generate::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .btn-generate:hover:not(:disabled)::before { opacity: 1; }
+  .btn-generate:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 36px rgba(245,197,24,0.42);
+  }
+  .btn-generate:disabled { opacity: 0.65; cursor: not-allowed; }
+
+  .error-box {
+    background: rgba(239,68,68,0.08);
+    border: 1px solid rgba(239,68,68,0.25);
+    border-radius: 10px; padding: 11px 15px;
+    color: #fca5a5; font-size: 0.83rem;
+    margin-top: 1rem; display: none;
+  }
+
+  /* QR RESULT */
+  .qr-result {
+    background: var(--surface);
+    border: 1px solid rgba(245,197,24,0.2);
+    border-radius: 20px; padding: 2.2rem;
+    display: none;
+    animation: fadeUp 0.4s ease both;
+    margin-bottom: 1.5rem;
+  }
+  .qr-result.show { display: block; }
+
+  .qr-result-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 2rem; padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .qr-success-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #22c55e; box-shadow: 0 0 10px rgba(34,197,94,0.6);
+  }
+
+  .qr-layout { display: flex; gap: 2.5rem; align-items: flex-start; }
+  @media (max-width: 580px) { .qr-layout { flex-direction: column; align-items: center; } }
+
+  .qr-left { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+
+  .qr-frame {
+    position: relative; padding: 14px;
+    background: #fff; border-radius: 18px;
+    box-shadow: 0 0 0 1px rgba(245,197,24,0.3), 0 8px 40px rgba(245,197,24,0.18);
+  }
+  .qr-frame img { display: block; border-radius: 6px; width: 220px; height: 220px; }
+
+  .qr-corner-el {
+    position: absolute; width: 18px; height: 18px;
+    border-color: var(--gold); border-style: solid;
+  }
+  .qr-corner-el.tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; border-radius: 5px 0 0 0; }
+  .qr-corner-el.tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; border-radius: 0 5px 0 0; }
+  .qr-corner-el.bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; border-radius: 0 0 0 5px; }
+  .qr-corner-el.br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; border-radius: 0 0 5px 0; }
+
+  .btn-dl {
+    display: block; text-align: center;
+    background: var(--gold-dim);
+    border: 1px solid rgba(245,197,24,0.25);
+    border-radius: 9px; padding: 9px 18px;
+    color: var(--gold); font-size: 0.78rem; font-weight: 600;
+    text-decoration: none; font-family: var(--body);
+    transition: background 0.2s; width: 100%;
+  }
+  .btn-dl:hover { background: rgba(245,197,24,0.2); }
+
+  .qr-right { flex: 1; min-width: 0; }
+  .qr-org-name {
+    font-family: var(--display); font-size: 1.5rem; font-weight: 800;
+    color: var(--text); margin-bottom: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .qr-sector-tag {
+    display: inline-block;
+    font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 50px;
+    padding: 3px 10px; margin-bottom: 10px;
+  }
+  .stars { color: #FBBF24; letter-spacing: 2px; font-size: 1rem; }
+
+  .preview-block { margin-top: 1.2rem; }
+  .preview-label {
+    font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px; font-weight: 600;
+  }
+  .preview-chip {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border); border-radius: 9px;
+    padding: 9px 13px; font-size: 0.78rem; color: var(--muted);
+    margin-bottom: 7px; font-style: italic; line-height: 1.55;
+  }
+  .preview-more { font-size: 0.71rem; color: var(--gold); margin-top: 5px; }
+
+  .qr-action-row { display: flex; gap: 8px; margin-top: 1.4rem; flex-wrap: wrap; }
+  .btn-sm {
+    flex: 1; min-width: 120px; padding: 10px 14px;
+    border-radius: 9px; font-size: 0.78rem; font-weight: 600;
+    font-family: var(--body); cursor: pointer; transition: all 0.2s;
+    border: 1px solid var(--border);
+  }
+  .btn-outline {
+    background: var(--surface); color: var(--soft);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.07); }
+  .btn-golden {
+    background: var(--gold-dim);
+    border-color: rgba(245,197,24,0.3);
+    color: var(--gold);
+  }
+  .btn-golden:hover { background: rgba(245,197,24,0.2); }
+
+  .how-steps {
+    display: flex; flex-direction: column; gap: 9px;
+    margin-top: 1.6rem; padding-top: 1.4rem;
+    border-top: 1px solid var(--border);
+  }
+  .how-step {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.8rem; color: var(--muted);
+  }
+  .how-num {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    background: var(--gold-dim); border: 1px solid rgba(245,197,24,0.25);
+    color: var(--gold); font-size: 0.68rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display);
+  }
+
+  /* SPINNER */
+  .spinner {
+    display: none; align-items: center; gap: 10px;
+    color: #04060d; font-size: 0.88rem;
+  }
+  .spinner.show { display: flex; }
+  .spin-ring {
+    width: 18px; height: 18px;
+    border: 2.5px solid rgba(4,6,13,0.2);
+    border-top-color: #04060d; border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* FOOTER */
+  .gen-footer {
+    text-align: center; font-size: 0.7rem;
+    color: #1e2840; margin-top: 2.5rem;
+    letter-spacing: 0.3px;
+  }
+  .gen-footer strong { color: #2e3a55; }
+
+  /* ════════════════════════════════════════════════════════════════════
+     CUSTOMER LANDING PAGE
+  ════════════════════════════════════════════════════════════════════ */
+  #page-landing {
+    min-height: 100vh;
+    background: linear-gradient(170deg, #080d1a 0%, #04060d 50%, #060a14 100%);
+  }
+
+  .land-wrap {
+    max-width: 480px; margin: 0 auto;
+    padding: 0 0 5rem;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .land-back-bar {
+    display: flex; align-items: center;
+    padding: 1rem 1.2rem;
+  }
+  .land-back-btn {
+    background: none; border: none;
+    color: var(--muted); font-family: var(--body);
+    font-size: 0.78rem; cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
+    transition: color 0.2s; padding: 0;
+  }
+  .land-back-btn:hover { color: var(--soft); }
+
+  .land-hero {
+    padding: 2rem 1.4rem 1.8rem;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(245,197,24,0.055) 0%, transparent 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    margin-bottom: 0.5rem;
+  }
+  .land-pulse {
+    font-size: 2rem; margin-bottom: 0.8rem;
+    display: inline-block;
+    animation: pulse-glow 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%,100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(245,197,24,0.4)); }
+    50%      { transform: scale(1.12); filter: drop-shadow(0 0 16px rgba(245,197,24,0.7)); }
+  }
+  .land-org {
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    font-weight: 800; color: var(--text);
+    line-height: 1.15; margin-bottom: 4px;
+  }
+  .land-sector-tag {
+    display: inline-block; margin-bottom: 12px;
+    font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--border);
+    border-radius: 50px; padding: 3px 12px;
+  }
+  .land-invite {
+    margin-top: 12px; font-size: 0.88rem;
+    color: var(--soft); line-height: 1.65;
+    max-width: 340px; margin-left: auto; margin-right: auto;
+  }
+
+  /* REVIEWS LIST */
+  .land-reviews { padding: 1.4rem 1.2rem; }
+  .section-tag {
+    font-size: 0.6rem; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold); font-weight: 700; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-tag::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, rgba(245,197,24,0.2), transparent);
+  }
+
+  .review-item {
+    background: rgba(255,255,255,0.025);
+    border: 1.5px solid rgba(255,255,255,0.065);
+    border-radius: 14px; padding: 15px 16px;
+    margin-bottom: 11px;
+    display: flex; gap: 13px; align-items: flex-start;
+    cursor: pointer; transition: all 0.22s; position: relative;
+  }
+  .review-item:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(245,197,24,0.25);
+    transform: translateX(4px);
+  }
+  .review-item.selected {
+    background: rgba(245,197,24,0.055);
+    border-color: rgba(245,197,24,0.45);
+    transform: translateX(4px);
+  }
+  .ri-idx {
+    font-family: var(--display); font-size: 1.5rem; font-weight: 800;
+    color: rgba(245,197,24,0.15); flex-shrink: 0;
+    line-height: 1; margin-top: 2px;
+    transition: color 0.2s;
+  }
+  .review-item.selected .ri-idx { color: rgba(245,197,24,0.4); }
+  .ri-body { flex: 1; }
+  .ri-stars { color: #FBBF24; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 5px; }
+  .ri-text {
+    font-size: 0.845rem; color: var(--muted); line-height: 1.65;
+    transition: color 0.2s;
+  }
+  .review-item.selected .ri-text { color: var(--soft); }
+  .ri-check {
+    position: absolute; top: 12px; right: 14px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--gold); color: #04060d;
+    font-size: 0.68rem; font-weight: 800;
+    display: none; align-items: center; justify-content: center;
+    font-family: var(--display);
+  }
+  .review-item.selected .ri-check { display: flex; }
+
+  /* STICKY POST BAR */
+  .land-post-bar {
+    position: sticky; bottom: 0;
+    background: linear-gradient(0deg, #04060d 60%, transparent);
+    padding: 1.5rem 1.2rem 1rem;
+  }
+  .selected-preview-box {
+    background: rgba(245,197,24,0.05);
+    border: 1px solid rgba(245,197,24,0.18);
+    border-radius: 12px; padding: 12px 14px;
+    margin-bottom: 11px; display: none;
+  }
+  .selected-preview-box.show { display: block; }
+  .spb-label {
+    font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 5px; font-weight: 700;
+  }
+  .spb-text {
+    font-size: 0.8rem; color: var(--soft);
+    line-height: 1.55; font-style: italic;
+  }
+
+  .btn-post {
+    width: 100%; padding: 17px;
+    border-radius: 13px; border: none;
+    font-family: var(--display); font-size: 0.98rem; font-weight: 700;
+    cursor: pointer; letter-spacing: 0.2px;
+    transition: all 0.22s;
+  }
+  .btn-post.idle {
+    background: rgba(255,255,255,0.05);
+    color: #2e3a55; cursor: not-allowed;
+  }
+  .btn-post.ready {
+    background: linear-gradient(135deg, #F5C518, #C8900A);
+    color: #04060d;
+    box-shadow: 0 4px 24px rgba(245,197,24,0.32);
+  }
+  .btn-post.ready:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 36px rgba(245,197,24,0.48);
+  }
+  .btn-post.done {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(34,197,94,0.3);
+  }
+  .post-note {
+    text-align: center; font-size: 0.7rem;
+    color: #1e2840; margin-top: 8px; line-height: 1.5;
+  }
+
+  .land-footer {
+    text-align: center; padding: 1.5rem 1rem;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .land-footer-brand {
+    font-family: var(--display); font-size: 0.95rem;
+    font-weight: 700; color: #1e2840; margin-bottom: 2px;
+  }
+  .land-footer-love { font-size: 0.72rem; color: #14213a; }
+
+  /* LOADING OVERLAY */
+  #loading-overlay {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(4,6,13,0.92);
+    backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+    flex-direction: column; gap: 1.2rem;
+  }
+  #loading-overlay.show { display: flex; }
+  .lo-ring {
+    width: 52px; height: 52px;
+    border: 3px solid rgba(245,197,24,0.15);
+    border-top-color: var(--gold); border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  .lo-text {
+    font-family: var(--display); font-size: 0.85rem; font-weight: 600;
+    color: var(--soft); letter-spacing: 0.5px;
+  }
+  .lo-sub { font-size: 0.72rem; color: var(--muted); }
+
+  /* TOAST */
+  #toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #161e35; border: 1px solid rgba(245,197,24,0.25);
+    color: var(--text); font-size: 0.82rem; font-weight: 500;
+    border-radius: 50px; padding: 10px 22px;
+    opacity: 0; transition: all 0.3s; z-index: 1000;
+    white-space: nowrap; font-family: var(--body);
+    pointer-events: none;
+  }
+  #toast.show {
+    opacity: 1; transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ── LOADING OVERLAY ───────────────────────────────────────────────────── -->
+<div id="loading-overlay">
+  <div class="lo-ring"></div>
+  <div class="lo-text">Crafting AI-powered reviews…</div>
+  <div class="lo-sub">Claude is writing personalised reviews for your business</div>
+</div>
+
+<!-- ── TOAST ─────────────────────────────────────────────────────────────── -->
+<div id="toast"></div>
+
+<!-- ════════════════════════════════════════════════════════════════════════
+     PAGE 1 — GENERATOR
+════════════════════════════════════════════════════════════════════════ -->
+<div id="page-generator" class="page active">
+  <div class="gen-wrap">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-brand">
+        <div class="nav-icon">S</div>
+        <div>
+          <div class="nav-name">Shrey SEO Services</div>
+          <div class="nav-tagline">Review QR Generator</div>
+        </div>
+      </div>
+      <div class="nav-badge">✦ AI Powered</div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-eyebrow">⭐ Smart Review System</div>
+      <h1 class="hero-title">Generate a <span>Google Review</span><br>QR Code in seconds</h1>
+      <p class="hero-sub">Fill in your business details. Our AI writes 6 genuine reviews. Your customers scan → pick → post. Done.</p>
+    </div>
+
+    <!-- HOW IT WORKS STEPS -->
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-text">Fill business details</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-text">AI generates reviews</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-text">Download QR code</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-text">Customer scans & posts</div>
+      </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+      <div class="fc-header">
+        <div class="fc-dot"></div>
+        <div class="fc-title">Organisation Details</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Business / Organisation Name</label>
+          <input type="text" id="f-name" placeholder="e.g. Benku's Home Bliss Studio" />
+        </div>
+        <div class="field">
+          <label>Business Sector / Type</label>
+          <input type="text" id="f-sector" placeholder="e.g. Handmade Home Décor" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Services / Products Offered</label>
+        <textarea id="f-services" rows="3" placeholder="e.g. Handmade cushions, microfiber cotton covers, custom orders, gifting sets, sofa covers…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Google Business Review Link</label>
+        <input type="url" id="f-link" placeholder="https://g.page/r/… or https://maps.google.com/…" />
+        <span class="field-hint">Paste your Google Maps / Business direct review URL</span>
+      </div>
+
+      <div id="error-box" class="error-box"></div>
+
+      <button class="btn-generate" id="btn-gen" onclick="handleGenerate()">
+        <span id="btn-label">✦ Generate QR Code</span>
+        <div class="spinner" id="spinner">
+          <div class="spin-ring"></div>
+          <span>Generating…</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- QR RESULT -->
+    <div class="qr-result" id="qr-result">
+      <div class="qr-result-header">
+        <div class="qr-success-dot"></div>
+        <div class="fc-title">Your Review QR Code is Ready</div>
+      </div>
+
+      <div class="qr-layout">
+        <div class="qr-left">
+          <div class="qr-frame">
+            <img id="qr-img" src="" alt="QR Code" />
+            <div class="qr-corner-el tl"></div>
+            <div class="qr-corner-el tr"></div>
+            <div class="qr-corner-el bl"></div>
+            <div class="qr-corner-el br"></div>
+          </div>
+          <a id="qr-dl" href="" download="review-qr.png" class="btn-dl">↓ Download QR PNG</a>
+        </div>
+
+        <div class="qr-right">
+          <div class="qr-org-name" id="qr-org-name"></div>
+          <div class="qr-sector-tag" id="qr-sector-tag"></div>
+          <div class="stars">★★★★★</div>
+
+          <div class="preview-block">
+            <div class="preview-label">Embedded AI Reviews (6)</div>
+            <div id="preview-chips"></div>
+            <div class="preview-more" id="preview-more"></div>
+          </div>
+
+          <div class="qr-action-row">
+            <button class="btn-sm btn-outline" onclick="copyLandingLink()">⎘ Copy Landing Link</button>
+            <button class="btn-sm btn-golden" onclick="previewLanding()">👁 Preview Page</button>
+          </div>
+
+          <div class="how-steps">
+            <div class="how-step"><div class="how-num">1</div>Print or share QR at your business</div>
+            <div class="how-step"><div class="how-num">2</div>Customer scans → lands on review page</div>
+            <div class="how-step"><div class="how-num">3</div>They tap a review → copy → paste on Google ⭐</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gen-footer">
+      Powered by <strong>Claude AI</strong> · Built by <strong>Shrey SEO Services</strong> · Making reviews effortless
+    </div>
+
+  </div><!-- /gen-wrap -->
+</div><!-- /page-generator -->
+
+
+<!-- ════════════════════════════════════════════════════════════════════════
+     PAGE 2 — CUSTOMER LANDING
+════════════════════════════════════════════════════════════════════════ -->
+<div id="page-landing" class="page">
+  <div class="land-wrap">
+
+    <div class="land-back-bar">
+      <button class="land-back-btn" onclick="goBack()">← Back to Generator</button>
+    </div>
+
+    <div class="land-hero">
+      <span class="land-pulse">⭐</span>
+      <div class="land-org" id="l-org-name"></div>
+      <div class="land-sector-tag" id="l-sector"></div>
+      <div class="stars">★★★★★</div>
+      <p class="land-invite">Loved your experience? Pick a ready-made review below — we'll copy it for you so you can paste it directly on Google!</p>
+    </div>
+
+    <div class="land-reviews">
+      <div class="section-tag">Choose Your Review</div>
+      <div id="l-reviews-list"></div>
+    </div>
+
+    <div class="land-post-bar">
+      <div class="selected-preview-box" id="l-preview-box">
+        <div class="spb-label">Selected Review</div>
+        <div class="spb-text" id="l-preview-text"></div>
+      </div>
+      <button class="btn-post idle" id="l-post-btn" onclick="handlePost()">
+        Select a review above to continue
+      </button>
+      <p class="post-note">Review copies to clipboard → Google review page opens → Paste & Post!</p>
+    </div>
+
+    <div class="land-footer">
+      <div class="land-footer-brand" id="l-footer-brand"></div>
+      <div class="land-footer-love">Thank you for your support 💛</div>
+    </div>
+
+  </div>
+</div><!-- /page-landing -->
+
+
+<script>
+// ── UTILITIES ───────────────────────────────────────────────────────────────
+function encodePayload(obj) {
+  return btoa(unescape(encodeURIComponent(JSON.stringify(obj))))
+    .replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+}
+function decodePayload(str) {
+  try {
+    return JSON.parse(decodeURIComponent(escape(atob(str.replace(/-/g,'+').replace(/_/g,'/')))));
+  } catch { return null; }
+}
+function qrApiUrl(data, size) {
+  return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&ecc=M&data=${encodeURIComponent(data)}`;
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── STATE ───────────────────────────────────────────────────────────────────
+let currentPayload = null;
+let selectedReview = -1;
+
+// ── CHECK URL ON LOAD (QR SCAN) ─────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const r = params.get('review');
+  if (r) {
+    const p = decodePayload(r);
+    if (p) { currentPayload = p; renderLanding(p); showPage('page-landing'); }
+  }
+});
+
+// ── GENERATOR ───────────────────────────────────────────────────────────────
+async function handleGenerate() {
+  const name    = document.getElementById('f-name').value.trim();
+  const sector  = document.getElementById('f-sector').value.trim();
+  const services= document.getElementById('f-services').value.trim();
+  const link    = document.getElementById('f-link').value.trim();
+  const errBox  = document.getElementById('error-box');
+
+  errBox.style.display = 'none';
+
+  if (!name || !sector || !services || !link) {
+    errBox.textContent = 'Please fill in all fields before generating.';
+    errBox.style.display = 'block'; return;
+  }
+
+  // UI: loading state
+  document.getElementById('btn-label').style.display = 'none';
+  document.getElementById('spinner').classList.add('show');
+  document.getElementById('btn-gen').disabled = true;
+  document.getElementById('loading-overlay').classList.add('show');
+  document.getElementById('qr-result').classList.remove('show');
+
+  try {
+    const prompt = `You are an expert review copywriter. Generate exactly 6 genuine, warm, highly varied Google reviews for the business below. Reviews must feel written by different real customers with different tones: enthusiastic, grateful, detailed, brief, story-like, and recommendation-style. No two reviews should start the same way or have the same structure.
+
+Business Name: ${name}
+Business Sector: ${sector}
+Services/Products: ${services}
+
+Strict Rules:
+- Each review: 2 to 4 sentences only
+- No hashtags, no emojis, no asterisks
+- First person perspective
+- Sound authentic and human, not AI-generated
+- Vary sentence length and vocabulary across all 6
+- Return ONLY a valid raw JSON array of exactly 6 strings. No markdown, no code fences, no extra text, no explanation.
+Format: ["Review one","Review two","Review three","Review four","Review five","Review six"]`;
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const data = await res.json();
+    const raw  = data.content.map(c => c.text || '').join('').trim();
+    const clean = raw.replace(/```json|```/g,'').trim();
+    const reviews = JSON.parse(clean);
+    if (!Array.isArray(reviews) || reviews.length < 3) throw new Error('Bad AI response');
+
+    const payload = { orgName: name, sector, googleLink: link, reviews };
+    currentPayload = payload;
+
+    // Build landing URL (same file, with ?review= param)
+    const encoded = encodePayload(payload);
+    const landingUrl = window.location.href.split('?')[0] + '?review=' + encoded;
+
+    // Render QR
+    document.getElementById('qr-img').src = qrApiUrl(landingUrl, 220);
+    document.getElementById('qr-dl').href  = qrApiUrl(landingUrl, 600);
+    document.getElementById('qr-org-name').textContent = name;
+    document.getElementById('qr-sector-tag').textContent = sector;
+
+    // Preview chips
+    const chips = document.getElementById('preview-chips');
+    chips.innerHTML = '';
+    reviews.slice(0,2).forEach(r => {
+      const d = document.createElement('div');
+      d.className = 'preview-chip';
+      d.textContent = `"${r.slice(0,72)}…"`;
+      chips.appendChild(d);
+    });
+    document.getElementById('preview-more').textContent =
+      `+ ${reviews.length - 2} more reviews embedded`;
+
+    document.getElementById('qr-result').classList.add('show');
+    document.getElementById('qr-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  } catch(e) {
+    const errBox = document.getElementById('error-box');
+    errBox.textContent = 'AI generation failed. Please check your connection and try again.';
+    errBox.style.display = 'block';
+  } finally {
+    document.getElementById('btn-label').style.display = '';
+    document.getElementById('spinner').classList.remove('show');
+    document.getElementById('btn-gen').disabled = false;
+    document.getElementById('loading-overlay').classList.remove('show');
+  }
+}
+
+function copyLandingLink() {
+  if (!currentPayload) return;
+  const encoded = encodePayload(currentPayload);
+  const url = window.location.href.split('?')[0] + '?review=' + encoded;
+  navigator.clipboard.writeText(url).then(() => showToast('✓ Landing link copied!'));
+}
+
+function previewLanding() {
+  if (!currentPayload) return;
+  selectedReview = -1;
+  renderLanding(currentPayload);
+  showPage('page-landing');
+}
+
+function goBack() {
+  // Remove ?review= from URL if present
+  history.pushState({}, '', window.location.pathname);
+  showPage('page-generator');
+}
+
+// ── LANDING PAGE ─────────────────────────────────────────────────────────────
+function renderLanding(p) {
+  document.getElementById('l-org-name').textContent   = p.orgName;
+  document.getElementById('l-sector').textContent     = p.sector;
+  document.getElementById('l-footer-brand').textContent = p.orgName;
+
+  const list = document.getElementById('l-reviews-list');
+  list.innerHTML = '';
+  selectedReview = -1;
+  updatePostBtn();
+
+  p.reviews.forEach((r, i) => {
+    const el = document.createElement('div');
+    el.className = 'review-item';
+    el.id = `ri-${i}`;
+    el.innerHTML = `
+      <div class="ri-idx">0${i+1}</div>
+      <div class="ri-body">
+        <div class="ri-stars">★★★★★</div>
+        <p class="ri-text">${r}</p>
+      </div>
+      <div class="ri-check">✓</div>
+    `;
+    el.addEventListener('click', () => selectReview(i));
+    list.appendChild(el);
+  });
+}
+
+function selectReview(idx) {
+  document.querySelectorAll('.review-item').forEach(el => el.classList.remove('selected'));
+  document.getElementById(`ri-${idx}`).classList.add('selected');
+  selectedReview = idx;
+
+  const reviewText = currentPayload.reviews[idx];
+  document.getElementById('l-preview-text').textContent = `"${reviewText}"`;
+  document.getElementById('l-preview-box').classList.add('show');
+  updatePostBtn();
+}
+
+function updatePostBtn() {
+  const btn = document.getElementById('l-post-btn');
+  if (selectedReview === -1) {
+    btn.className = 'btn-post idle';
+    btn.textContent = 'Select a review above to continue';
+  } else {
+    btn.className = 'btn-post ready';
+    btn.textContent = '📋 Copy & Open Google Review';
+  }
+}
+
+function handlePost() {
+  if (selectedReview === -1 || !currentPayload) return;
+  const reviewText = currentPayload.reviews[selectedReview];
+  const btn = document.getElementById('l-post-btn');
+
+  navigator.clipboard.writeText(reviewText).then(() => {
+    btn.className = 'btn-post done';
+    btn.textContent = '✓ Copied! Opening Google…';
+    showToast('✓ Review copied to clipboard!');
+    setTimeout(() => {
+      window.open(currentPayload.googleLink, '_blank');
+    }, 700);
+    setTimeout(() => {
+      btn.className = 'btn-post ready';
+      btn.textContent = '📋 Copy & Open Google Review';
+    }, 3000);
+  }).catch(() => {
+    // Fallback: prompt for manual copy
+    prompt('Copy this review and paste on Google:', reviewText);
+    window.open(currentPayload.googleLink, '_blank');
+  });
+}
+</script>
+
+</body>
+</html>
